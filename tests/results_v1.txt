@@ -1,0 +1,58 @@
+$ ./sysmon info
+Hostname     : Mangesh-PC
+Kernel       : 6.18.33.2-microsoft-standard-WSL2 (x86_64)
+Uptime       : 0 days 13 h 1 min
+Load average : 0.20 0.10 0.03 (1, 5, 15 min)
+Tasks        : 1 running / 461 total
+
+$ ./sysmon mem
+Total        :     3582 MB
+Used         :     1397 MB (39.0%)
+Available    :     2185 MB
+Free         :     1892 MB
+Buffers+Cache:      359 MB
+Swap used    :        0 MB of 1024 MB
+
+$ ./sysmon cpu
+CPUs online  : 12
+CPU usage    : 0.3% (over the last 1 s)
+
+$ ./sysmon ps --sort-mem
+    PID    PPID S     UID    RSS(KB)    VSZ(KB)  THR  NAME
+    628     547 S    1000     493812   18942356   12  MainThread
+    639     547 S    1000     168204   18567768   11  MainThread
+    547     543 S    1000     149152    1784628   11  MainThread
+    576     547 S    1000      82016    1541788   12  MainThread
+    672     639 S    1000      81264    2264180   23  copilot-runtime
+  72860   72859 S    1000      68320    1418392    7  MainThread
+  76460     628 S    1000      66384    1496148    7  MainThread
+    616     547 S    1000      65032    1450344   11  MainThread
+  72872   72871 S    1000      63080    1412224    7  MainThread
+    749     628 S    1000      38460     173244   42  cpptools
+    212       1 S       0      32656     123480    2  unattended-upgr
+
+$ ./sysmon ps --name bash
+    PID    PPID S     UID    RSS(KB)    VSZ(KB)  THR  NAME
+    393     322 S    1000       5476       6136    1  bash
+    789     576 S    1000       5756       6396    1  bash
+
+2 of 51 processes shown
+
+$ ./sysmon pid 1
+PID          : 1
+Name         : systemd
+State        : S
+Parent PID   : 0
+UID          : 0
+Threads      : 1
+RSS          : 15512 KB (physical memory in use)
+VSZ          : 24332 KB (virtual address space)
+
+$ ./sysmon pid 999999
+No process with PID 999999
+
+$ ./sysmon pid abc
+pid: give a positive number
+
+$ ./sysmon ps --bogus
+Unknown or incomplete option: --bogus
